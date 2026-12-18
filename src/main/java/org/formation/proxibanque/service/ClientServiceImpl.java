@@ -22,12 +22,7 @@ public class ClientServiceImpl implements ClientService {
     @Transactional
     public Client creer(ClientCreateDto dto) {
         Client client = new Client();
-        client.setNom(dto.nom());
-        client.setPrenom(dto.prenom());
-        client.setAdresse(dto.adresse());
-        client.setCodePostal(dto.codePostal());
-        client.setVille(dto.ville());
-        client.setTelephone(dto.telephone());
+        remplir(client, dto);
         if (dto.numeroCompteCourant() != null)
             client.setCompteCourant(new CompteCourant(dto.numeroCompteCourant()));
         if (dto.numeroCompteEpargne() != null)
@@ -45,5 +40,32 @@ public class ClientServiceImpl implements ClientService {
     @Transactional(readOnly = true)
     public Optional<Client> unClient(Long id) {
         return repository.findById(id);
+    }
+
+    @Override
+    @Transactional
+    public Optional<Client> modifier(Long id, ClientCreateDto dto) {
+        return repository.findById(id).map(client -> {
+            remplir(client, dto);
+            return client;
+        });
+    }
+
+    @Override
+    @Transactional
+    public boolean supprimer(Long id) {
+        if (!repository.existsById(id))
+            return false;
+        repository.deleteById(id);
+        return true;
+    }
+
+    private void remplir(Client client, ClientCreateDto dto) {
+        client.setNom(dto.nom());
+        client.setPrenom(dto.prenom());
+        client.setAdresse(dto.adresse());
+        client.setCodePostal(dto.codePostal());
+        client.setVille(dto.ville());
+        client.setTelephone(dto.telephone());
     }
 }

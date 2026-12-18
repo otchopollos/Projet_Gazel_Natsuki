@@ -10,4 +10,6 @@ public interface ClientService {
     Client creer(ClientCreateDto dto);
     List<Client> tous();
     Optional<Client> unClient(Long id);
+    Optional<Client> modifier(Long id, ClientCreateDto dto);
+    boolean supprimer(Long id);
 }

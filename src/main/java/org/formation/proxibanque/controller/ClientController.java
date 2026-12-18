@@ -32,4 +32,18 @@ public class ClientController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @PutMapping("{id}")
+    ResponseEntity<Client> modifier(@PathVariable Long id, @RequestBody ClientCreateDto dto) {
+        return service.modifier(id, dto)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("{id}")
+    ResponseEntity<Void> supprimer(@PathVariable Long id) {
+        return service.supprimer(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
+    }
 }

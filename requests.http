@@ -39,3 +39,22 @@ POST http://localhost:8080/virements
 Content-Type: application/json
 
 {"numeroSource": "X999", "numeroDestination": "C001", "montant": 10}
+
+### modifier un client
+PUT http://localhost:8080/clients/2
+Content-Type: application/json
+
+{
+  "nom": "Martin",
+  "prenom": "Lea",
+  "adresse": "5 avenue Foch",
+  "codePostal": "69006",
+  "ville": "Lyon",
+  "telephone": "0611111111"
+}
+
+### supprimer un client (ses comptes partent avec)
+DELETE http://localhost:8080/clients/3
+
+### client inexistant -> 404
+GET http://localhost:8080/clients/99
