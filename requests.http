@@ -1,0 +1,41 @@
+### liste des clients (voir les soldes)
+GET http://localhost:8080/clients
+
+### creer un client avec ses comptes
+POST http://localhost:8080/clients
+Content-Type: application/json
+
+{
+  "nom": "Durand",
+  "prenom": "Paul",
+  "adresse": "1 rue de la Paix",
+  "codePostal": "75001",
+  "ville": "Paris",
+  "telephone": "0600000000",
+  "numeroCompteCourant": "C003",
+  "numeroCompteEpargne": "E003"
+}
+
+### virement ok : C001 -> C002
+POST http://localhost:8080/virements
+Content-Type: application/json
+
+{"numeroSource": "C001", "numeroDestination": "C002", "montant": 500}
+
+### virement refuse : decouvert depasse
+POST http://localhost:8080/virements
+Content-Type: application/json
+
+{"numeroSource": "C002", "numeroDestination": "C001", "montant": 5000}
+
+### virement refuse : epargne en negatif
+POST http://localhost:8080/virements
+Content-Type: application/json
+
+{"numeroSource": "E001", "numeroDestination": "C001", "montant": 6000}
+
+### virement refuse : compte inexistant
+POST http://localhost:8080/virements
+Content-Type: application/json
+
+{"numeroSource": "X999", "numeroDestination": "C001", "montant": 10}
